@@ -1,0 +1,50 @@
+from playwright.sync_api import expect, sync_playwright
+
+
+def test_empty_courses_list():
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=False)
+        context = browser.new_context()
+        page = context.new_page()
+
+        page.goto("https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/registration")
+
+        email_field = page.get_by_test_id("registration-form-email-input").locator("input")
+        email_field.fill("test@example.com")
+
+        username_field = page.get_by_test_id("registration-form-username-input").locator("input")
+        username_field.fill("test")
+
+        password_field = page.get_by_test_id("registration-form-password-input").locator("input")
+        password_field.fill("password")
+
+        registration_button = page.get_by_test_id("registration-page-registration-button")
+        registration_button.click()
+
+        page.wait_for_load_state("networkidle")
+
+        context.storage_state(path="browser_state.json")
+
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=False)
+        context = browser.new_context(storage_state="browser_state.json")
+        page = context.new_page()
+
+        page.goto(
+            "https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/courses", wait_until="networkidle"
+        )
+
+        page_title = page.get_by_test_id("courses-list-toolbar-title-text")
+        expect(page_title).to_be_visible()
+        expect(page_title).to_have_text("Courses")
+
+        result_title = page.get_by_test_id("courses-list-empty-view-title-text")
+        expect(result_title).to_be_visible()
+        expect(result_title).to_have_text("There is no results")
+
+        courses_icon = page.get_by_test_id("courses-list-empty-view-icon")
+        expect(courses_icon).to_be_visible()
+
+        page_text = page.get_by_test_id("courses-list-empty-view-description-text")
+        expect(page_text).to_be_visible()
+        expect(page_text).to_have_text("Results from the load test pipeline will be displayed here")
