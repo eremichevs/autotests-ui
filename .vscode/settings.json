@@ -1,0 +1,47 @@
+{
+    "python-envs.pythonProjects": [
+        {
+            "path": ".",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        }
+    ],
+    
+    "editor.rulers": [
+        120
+    ],
+    "ruff.lineLength": 120,
+    "ruff.lint.select": [
+        "E",
+        "W",
+        "F",
+        "I",
+        "N",
+        "B",
+        "UP",
+        "SIM",
+        "PT",
+        "ASYNC"
+    ],
+    "ruff.lint.ignore": [
+        "E501",
+        "B008",
+        "PT001",
+        "PT023"
+    ],
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.fixAll.ruff": "explicit",
+            "source.organizeImports.ruff": "explicit"
+        }
+    },
+    "files.autoSave": "afterDelay",
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true
+
+}
