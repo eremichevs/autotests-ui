@@ -1,53 +1,25 @@
-from playwright.sync_api import expect, sync_playwright
-import  pytest
+import pytest
+from playwright.sync_api import Page, expect
 
 
 @pytest.mark.courses
 @pytest.mark.regression
-def test_empty_courses_list():
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=False)
-        context = browser.new_context()
-        page = context.new_page()
+def test_empty_courses_list(chromium_page_with_state: Page) -> None:
+    chromium_page_with_state.goto(
+        "https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/courses", wait_until="networkidle"
+    )
 
-        page.goto("https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/registration")
+    page_title = chromium_page_with_state.get_by_test_id("courses-list-toolbar-title-text")
+    expect(page_title).to_be_visible()
+    expect(page_title).to_have_text("Courses")
 
-        email_field = page.get_by_test_id("registration-form-email-input").locator("input")
-        email_field.fill("test@example.com")
+    result_title = chromium_page_with_state.get_by_test_id("courses-list-empty-view-title-text")
+    expect(result_title).to_be_visible()
+    expect(result_title).to_have_text("There is no results")
 
-        username_field = page.get_by_test_id("registration-form-username-input").locator("input")
-        username_field.fill("test")
+    courses_icon = chromium_page_with_state.get_by_test_id("courses-list-empty-view-icon")
+    expect(courses_icon).to_be_visible()
 
-        password_field = page.get_by_test_id("registration-form-password-input").locator("input")
-        password_field.fill("password")
-
-        registration_button = page.get_by_test_id("registration-page-registration-button")
-        registration_button.click()
-
-        page.wait_for_load_state("networkidle")
-
-        context.storage_state(path="browser_state.json")
-
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=False)
-        context = browser.new_context(storage_state="browser_state.json")
-        page = context.new_page()
-
-        page.goto(
-            "https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/courses", wait_until="networkidle"
-        )
-
-        page_title = page.get_by_test_id("courses-list-toolbar-title-text")
-        expect(page_title).to_be_visible()
-        expect(page_title).to_have_text("Courses")
-
-        result_title = page.get_by_test_id("courses-list-empty-view-title-text")
-        expect(result_title).to_be_visible()
-        expect(result_title).to_have_text("There is no results")
-
-        courses_icon = page.get_by_test_id("courses-list-empty-view-icon")
-        expect(courses_icon).to_be_visible()
-
-        page_text = page.get_by_test_id("courses-list-empty-view-description-text")
-        expect(page_text).to_be_visible()
-        expect(page_text).to_have_text("Results from the load test pipeline will be displayed here")
+    page_text = chromium_page_with_state.get_by_test_id("courses-list-empty-view-description-text")
+    expect(page_text).to_be_visible()
+    expect(page_text).to_have_text("Results from the load test pipeline will be displayed here")
