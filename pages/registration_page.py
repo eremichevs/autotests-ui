@@ -1,4 +1,4 @@
-from playwright.sync_api import Page
+from playwright.sync_api import Page, expect
 
 from pages.base_page import BasePage
 
@@ -15,12 +15,15 @@ class RegistrationPage(BasePage):
 
     def fill_email_field(self, email: str) -> None:
         self.email_input.fill(email)
+        expect(self.email_input).to_have_value()
 
     def fill_username_field(self, username: str) -> None:
         self.username_input.fill(username)
+        expect(self.username_input).to_have_value()
 
     def fill_password_field(self, password: str) -> None:
         self.password_input.fill(password)
+        expect(self.password_input).to_have_value()
 
     def fill_registration_form(self, email: str, username: str, password: str) -> None:
         self.fill_email_field(email)

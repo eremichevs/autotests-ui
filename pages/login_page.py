@@ -15,9 +15,11 @@ class LoginPage(BasePage):
 
     def fill_email_input(self, email: str) -> None:
         self.email_input.fill(email)
+        expect(self.email_input).to_have_value()
 
     def fill_password_input(self, password: str) -> None:
         self.password_input.fill(password)
+        expect(self.password_input).to_have_value()
 
     def fill_login_form(self, email: str, password: str) -> None:
         self.fill_email_input(email)
