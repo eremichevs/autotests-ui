@@ -5,9 +5,8 @@ from pages.base_page import BasePage
 
 class LoginPage(BasePage):
     def __init__(self, page: Page):
-        super().__init__( page)
+        super().__init__(page)
 
-        self.page = page
         self.email_input = page.get_by_test_id("login-form-email-input").locator("input")
         self.password_input = page.get_by_test_id("login-form-password-input").locator("input")
         self.login_button = page.get_by_test_id("login-page-login-button")
