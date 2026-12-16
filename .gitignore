@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Pytest и отчеты
+.pytest_cache/
+.coverage
+htmlcov/
+junit.xml
+
+# Playwright и состояние сессий
+browser_state.json
+browser-state.json
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Линтеры и форматеры
+.ruff_cache/
+
+# Настройки VS Code и ОС Windows
+.vscode/
+Thumbs.db
+desktop.ini
