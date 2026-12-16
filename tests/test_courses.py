@@ -58,5 +58,5 @@ def test_create_course(courses_list_page: CoursesListPage, create_course_page: C
     courses_list_page.check_visible_courses_title()
     courses_list_page.check_visible_create_course_button()
     courses_list_page.check_visible_course_card(
-        title="Playwright", estimated_time="2 weeks", max_score="100", min_score="10"
+        index=0, title="Playwright", estimated_time="2 weeks", max_score="100", min_score="10"
     )
