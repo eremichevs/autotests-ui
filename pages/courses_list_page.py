@@ -16,7 +16,6 @@ class CoursesListPage(BasePage):
         self.sidebar = SidebarComponent(page)
         self.course_view = CourseViewComponent(page)
         self.toolbar_view = CoursesListToolbarViewComponent(page)
-
         self.empty_view = EmptyViewComponent(page, "courses-list")
 
         self.courses_title = page.get_by_test_id("courses-list-toolbar-title-text")
@@ -28,7 +27,5 @@ class CoursesListPage(BasePage):
 
     def check_visible_empty_view(self):
         self.empty_view.check_visible(
-            title='There is no results',
-            description='Results from the load test pipeline will be displayed here'
+            title="There is no results", description="Results from the load test pipeline will be displayed here"
         )
-

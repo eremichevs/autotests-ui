@@ -8,7 +8,7 @@ env/
 
 # Pytest и отчеты
 .pytest_cache/
-.coverage
+.coveragez``
 htmlcov/
 junit.xml
 
