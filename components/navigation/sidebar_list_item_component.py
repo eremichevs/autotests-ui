@@ -12,9 +12,9 @@ class SidebarListItemComponent(BaseComponent):
     def __init__(self, page: Page, identifier: str):
         super().__init__(page)
 
-        self.icon = Icon(page, locator=f"{identifier}-drawer-list-item-icon", name="Sidebar icon")
-        self.title = Text(page, locator=f"{identifier}-drawer-list-item-title-text", name="Sidebar title")
-        self.button = Button(page, locator=f"{identifier}-drawer-list-item-button", name="Sidebar button")
+        self.icon = Icon(page, f"{identifier}-drawer-list-item-icon", "Sidebar icon")
+        self.title = Text(page, f"{identifier}-drawer-list-item-title-text", "Sidebar title")
+        self.button = Button(page, f"{identifier}-drawer-list-item-button", "Sidebar button")
 
     def check_visible(self, title: str):
         self.icon.check_visible()

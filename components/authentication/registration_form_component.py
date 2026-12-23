@@ -8,13 +8,9 @@ class RegistrationFormComponent(BaseComponent):
     def __init__(self, page: Page):
         super().__init__(page)
 
-        self.email_input = Input(page, locator='[data-testid="registration-form-email-input"] input', name="Email")
-        self.username_input = Input(
-            page, locator='[data-testid="registration-form-username-input"] input', name="Username"
-        )
-        self.password_input = Input(
-            page, locator='[data-testid="registration-form-password-input"] input', name="Password"
-        )
+        self.email_input = Input(page, "registration-form-email-input", "Email")
+        self.username_input = Input(page, "registration-form-username-input", "Username")
+        self.password_input = Input(page, "registration-form-password-input", "Password")
 
     def fill(self, email: str, username: str, password: str):
         self.email_input.fill(email)

@@ -8,8 +8,8 @@ class LoginFormComponent(BaseComponent):
     def __init__(self, page: Page):
         super().__init__(page)
 
-        self.email_input = Input(page, locator='[data-testid="login-form-email-input"] input', name="Email")
-        self.password_input = Input(page, locator='[data-testid="login-form-password-input"] input', name="Password")
+        self.email_input = Input(page, "login-form-email-input", "Email")
+        self.password_input = Input(page, "login-form-password-input", "Password")
 
     def fill(self, email: str, password: str):
         self.email_input.fill(email)

@@ -9,9 +9,7 @@ class CreateCourseToolbarViewComponent(BaseComponent):
     def __init__(self, page: Page):
         super().__init__(page)
 
-        self.title = Text(
-            page, "create-course-toolbar-title-text", "Create course title"
-        )
+        self.title = Text(page, "create-course-toolbar-title-text", "Create course title")
         self.create_course_button = Button(
             page,
             "create-course-toolbar-create-course-button",
