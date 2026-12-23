@@ -1,6 +1,7 @@
 from playwright.sync_api import Page
 
 from components.courses.course_view_component import CourseViewComponent
+from components.courses.course_view_menu_component import CourseViewMenuComponent
 from components.courses.courses_list_toolbar_view_component import CoursesListToolbarViewComponent
 from components.navigation.navbar_component import NavbarComponent
 from components.navigation.sidebar_component import SidebarComponent
@@ -19,6 +20,7 @@ class CoursesListPage(BasePage):
         self.course_view = CourseViewComponent(page)
         self.toolbar_view = CoursesListToolbarViewComponent(page)
         self.empty_view = EmptyViewComponent(page, "courses-list")
+        self.course_view.menu = CourseViewMenuComponent(page)
 
         self.courses_title = Text(page, "courses-list-toolbar-title-text", "Courses title")
         self.create_course_button = Button(page, "courses-list-toolbar-create-course-button", "Create course")
